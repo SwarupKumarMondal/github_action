@@ -1,32 +1,44 @@
-
-
 name: Provision GitHub Runner
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'github-runner/**'
+      - '.github/workflows/create-runner.yml'
+
   workflow_dispatch:
 
 jobs:
   create-runner:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./github-runner
+
     steps:
-      - name: Checkout
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Configure AWS credentials
+      - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_PROVISION_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ap-south-1
 
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
       - name: Terraform Init
-        working-directory: ./github-runner 
         run: terraform init
 
+      - name: Terraform Validate
+        run: terraform validate
+
       - name: Terraform Plan
-        working-directory: ./github-runner 
-        run: terraform plan
+        run: terraform plan -out=tfplan
 
       - name: Terraform Apply
-        working-directory: ./github-runner 
-        run: terraform apply -auto-approve
+        run: terraform apply tfplan
