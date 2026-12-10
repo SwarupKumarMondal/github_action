@@ -4,7 +4,7 @@ security group. *)
 
 resource "aws_instance" "github_runner" {
   ami                    = var.ami_id
-  instance_type          = "t3.large"
+  instance_type          = "t2.medium"
   subnet_id              = var.subnet_id
   iam_instance_profile   = aws_iam_instance_profile.runner.name
 
