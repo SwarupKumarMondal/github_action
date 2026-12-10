@@ -1,6 +1,7 @@
 ##Github Action
 
-**Q>How do you automate the creation and configuration of a GitHub Actions self-hosted runner using Terraform and GitHub Actions?
+**Q>How do you automate the creation and configuration of a GitHub Actions self-hosted runner using Terraform and GitHub Actions?**
+
 **Ans**
 We can automate the creation of a self-hosted runner using Terraform and a shell script.
 First, we create Terraform files where we define the resources needed for the runner, such as an EC2 instance, IAM role and security group. We also write an installation script and configure it in EC2 User Data.
